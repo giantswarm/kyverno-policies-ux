@@ -1,0 +1,4 @@
+# Dummy SVID and bundle values in Chainsaw fixtures.
+35100288f38d099919674687a59799f268bd122d:tests/chainsaw/restart-dex-wc-on-secrets-change/chainsaw-test.yaml:kubernetes-secret-yaml:102
+35100288f38d099919674687a59799f268bd122d:tests/chainsaw/restart-dex-wc-on-secrets-change/chainsaw-test.yaml:kubernetes-secret-yaml:115
+35100288f38d099919674687a59799f268bd122d:tests/chainsaw/restart-dex-wc-on-secrets-change/chainsaw-test.yaml:kubernetes-secret-yaml:136
