@@ -12,6 +12,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Add the `io.giantswarm.application.audience` and `io.giantswarm.application.managed` annotations and `keywords` to `Chart.yaml`, as the chart metadata standard requires.
 - Register the `block-resource-deletion-if-has-prevent-deletion-label` policy for `DELETE` admission requests only.
 
+### Fixed
+
+- Apply the copies of the `sync-cluster-app-configmap-to-org-namespaces` policy with server-side apply, so Kyverno no longer
+  removes the `app-operator.giantswarm.io/watching` label that app-operator adds to them. The two controllers kept undoing each other
+  (seen with Kyverno 1.19.2). The policy's ClusterRole gets the `patch` verb that server-side apply needs.
+  Fields removed from the source can stay on copies created before this change, until those copies are recreated.
+
 ## [0.16.0] - 2026-11-06
 
 ### Added
