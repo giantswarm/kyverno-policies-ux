@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [Unreleased]
 
+## [0.16.1] - 2026-12-01
+
 ### Changed
 
 - Add the `io.giantswarm.application.audience` and `io.giantswarm.application.managed` annotations and `keywords` to `Chart.yaml`, as the chart metadata standard requires.
@@ -331,7 +333,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Initial policies moved from [`kyverno-policies`](https://github.com/giantswarm/kyverno-policies).
 - Push to AWS, Azure, KVM, and OpenStack collections.
 
-[Unreleased]: https://github.com/giantswarm/kyverno-policies-ux/compare/v0.16.0...HEAD
+[Unreleased]: https://github.com/giantswarm/kyverno-policies-ux/compare/v0.16.1...HEAD
+[0.16.1]: https://github.com/giantswarm/kyverno-policies-ux/compare/v0.16.0...v0.16.1
 [0.16.0]: https://github.com/giantswarm/kyverno-policies-ux/compare/v0.15.2...v0.16.0
 [0.15.2]: https://github.com/giantswarm/kyverno-policies-ux/compare/v0.15.1...v0.15.2
 [0.15.1]: https://github.com/giantswarm/kyverno-policies-ux/compare/v0.15.0...v0.15.1

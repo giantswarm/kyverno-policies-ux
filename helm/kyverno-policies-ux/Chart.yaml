@@ -11,4 +11,4 @@ annotations:
   io.giantswarm.application.audience: giantswarm
   io.giantswarm.application.managed: "true"
   io.giantswarm.application.team: honeybadger
-version: 0.16.0
+version: 0.16.1
