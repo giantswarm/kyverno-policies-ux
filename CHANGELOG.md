@@ -1,11 +1,17 @@
 # Changelog
 
+<!-- markdownlint-configure-file {"MD013": false, "MD024": {"siblings_only": true}} -->
+
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Added
+
+- Restart the workload cluster `dex` Deployment when the trust bundle (`svid_bundle.pem`) in the `tunnelport-spiffe-bundle` Secret changes. Routine SVID renewals in the same Secret do not trigger a restart.
 
 ## [0.16.1] - 2026-12-01
 
@@ -127,7 +133,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Migrate build system to ABS.
 - Migrate Chart.yaml annotations to new format as per
-  https://docs.giantswarm.io/reference/platform-api/chart-metadata/
+  <https://docs.giantswarm.io/reference/platform-api/chart-metadata/>
 
 ## [0.13.0] - 2025-12-03
 
