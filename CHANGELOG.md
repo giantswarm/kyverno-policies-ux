@@ -1,5 +1,7 @@
 # Changelog
 
+<!-- markdownlint-configure-file {"MD013": false, "MD024": {"siblings_only": true}} -->
+
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to
@@ -11,10 +13,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Restart the workload cluster `dex` Deployment when the trust bundle (`svid_bundle.pem`) in the `tunnelport-spiffe-bundle` Secret changes. Routine SVID renewals in the same Secret do not trigger a restart.
 
+## [0.16.1] - 2026-12-01
+
 ### Changed
 
 - Add the `io.giantswarm.application.audience` and `io.giantswarm.application.managed` annotations and `keywords` to `Chart.yaml`, as the chart metadata standard requires.
 - Register the `block-resource-deletion-if-has-prevent-deletion-label` policy for `DELETE` admission requests only.
+
+### Fixed
+
+- Apply the copies of the `sync-cluster-app-configmap-to-org-namespaces` policy with server-side apply, so Kyverno no longer
+  removes the `app-operator.giantswarm.io/watching` label that app-operator adds to them. The two controllers kept undoing each other
+  (seen with Kyverno 1.19.2). The policy's ClusterRole gets the `patch` verb that server-side apply needs.
+  Fields removed from the source can stay on copies created before this change, until those copies are recreated.
 
 ## [0.16.0] - 2026-11-06
 
@@ -122,7 +133,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 - Migrate build system to ABS.
 - Migrate Chart.yaml annotations to new format as per
-  https://docs.giantswarm.io/reference/platform-api/chart-metadata/
+  <https://docs.giantswarm.io/reference/platform-api/chart-metadata/>
 
 ## [0.13.0] - 2025-12-03
 
@@ -328,7 +339,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 - Initial policies moved from [`kyverno-policies`](https://github.com/giantswarm/kyverno-policies).
 - Push to AWS, Azure, KVM, and OpenStack collections.
 
-[Unreleased]: https://github.com/giantswarm/kyverno-policies-ux/compare/v0.16.0...HEAD
+[Unreleased]: https://github.com/giantswarm/kyverno-policies-ux/compare/v0.16.1...HEAD
+[0.16.1]: https://github.com/giantswarm/kyverno-policies-ux/compare/v0.16.0...v0.16.1
 [0.16.0]: https://github.com/giantswarm/kyverno-policies-ux/compare/v0.15.2...v0.16.0
 [0.15.2]: https://github.com/giantswarm/kyverno-policies-ux/compare/v0.15.1...v0.15.2
 [0.15.1]: https://github.com/giantswarm/kyverno-policies-ux/compare/v0.15.0...v0.15.1

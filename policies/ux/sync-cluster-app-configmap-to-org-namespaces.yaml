@@ -27,6 +27,7 @@ rules:
       - watch
       - create
       - update
+      - patch
       - delete
 ---
 apiVersion: kyverno.io/v1
@@ -44,6 +45,10 @@ metadata:
       all copies in unidirectional sync with the source in the giantswarm namespace.
 spec:
   generateExisting: true
+  # Apply the copy with server-side apply, so Kyverno only owns the fields it sets and leaves fields
+  # other controllers add, like the app-operator.giantswarm.io/watching label, alone. Without it
+  # Kyverno 1.19.2 removes them, the controller adds them again, and the two loop.
+  useServerSideApply: true
   rules:
     - name: sync-configmap-to-org-namespaces
       match:

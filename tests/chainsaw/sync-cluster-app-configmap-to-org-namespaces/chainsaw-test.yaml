@@ -75,6 +75,13 @@ spec:
           echo "=== Kyverno background-controller logs (last 30 lines) ==="
           kubectl logs -n kyverno -l app.kubernetes.io/component=background-controller --tail=30 2>/dev/null || true
 
+  # app-operator labels the copies it watches. Kyverno must leave that label alone, or both keep undoing each other.
+  - name: label-generated-configmap-like-app-operator
+    try:
+    - script:
+        timeout: 15s
+        content: kubectl label configmap cluster-app-installation-values -n org-chainsaw-sync-test app-operator.giantswarm.io/watching=true --overwrite
+
   # Update the source ConfigMap — synchronize: true should propagate the change
   - name: update-source-configmap
     try:
@@ -90,7 +97,7 @@ spec:
             customer: test-customer
             new-field: synced-value
 
-  # Assert the update propagated to the org namespace
+  # Assert the update propagated to the org namespace and the label survived the sync
   - name: assert-update-synced-to-org-namespace
     try:
     - assert:
@@ -101,6 +108,8 @@ spec:
           metadata:
             name: cluster-app-installation-values
             namespace: org-chainsaw-sync-test
+            labels:
+              app-operator.giantswarm.io/watching: "true"
           data:
             installation.name: test-installation
             customer: test-customer
