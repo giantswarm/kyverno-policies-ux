@@ -25,6 +25,8 @@ preventDeletionLabelPolicy:
     - Namespace
     - OCIRepository
     - Organization
+    - ResourceSet
+    - ResourceSetInputProvider
     - Secret
     - VCDCluster
     - VSphereCluster

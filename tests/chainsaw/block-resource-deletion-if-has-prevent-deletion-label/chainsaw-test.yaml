@@ -370,3 +370,82 @@ spec:
           apiVersion: source.toolkit.fluxcd.io/v1
           kind: OCIRepository
           name: oci-protected
+
+  # A wrapped source renders the OCIRepository of a cluster HelmRelease from a ResourceSet and a
+  # ResourceSetInputProvider. Both carry the label, so deleting them cannot remove the chart source.
+  - name: create-protected-resourceset
+    try:
+    - apply:
+        resource:
+          apiVersion: fluxcd.controlplane.io/v1
+          kind: ResourceSet
+          metadata:
+            name: rset-protected
+            labels:
+              giantswarm.io/prevent-deletion: "true"
+          spec:
+            resources: []
+
+  - name: deny-delete-resourceset-with-prevent-label
+    try:
+    - delete:
+        expect:
+        - check:
+            ($error != null): true
+        ref:
+          apiVersion: fluxcd.controlplane.io/v1
+          kind: ResourceSet
+          name: rset-protected
+
+  - name: allow-delete-protected-resourceset-after-label-removal
+    try:
+    - script:
+        content: |
+          kubectl label resourcesets.fluxcd.controlplane.io rset-protected "giantswarm.io/prevent-deletion-" -n "$NAMESPACE"
+    - delete:
+        expect:
+        - check:
+            ($error != null): false
+        ref:
+          apiVersion: fluxcd.controlplane.io/v1
+          kind: ResourceSet
+          name: rset-protected
+
+  - name: create-protected-resourcesetinputprovider
+    try:
+    - apply:
+        resource:
+          apiVersion: fluxcd.controlplane.io/v1
+          kind: ResourceSetInputProvider
+          metadata:
+            name: rsip-protected
+            labels:
+              giantswarm.io/prevent-deletion: "true"
+          spec:
+            type: OCIArtifactTag
+            url: oci://gsoci.azurecr.io/charts/giantswarm/release-aws
+
+  - name: deny-delete-resourcesetinputprovider-with-prevent-label
+    try:
+    - delete:
+        expect:
+        - check:
+            ($error != null): true
+        ref:
+          apiVersion: fluxcd.controlplane.io/v1
+          kind: ResourceSetInputProvider
+          name: rsip-protected
+
+  - name: allow-delete-protected-resourcesetinputprovider-after-label-removal
+    try:
+    - script:
+        content: |
+          kubectl label resourcesetinputproviders.fluxcd.controlplane.io rsip-protected "giantswarm.io/prevent-deletion-" -n "$NAMESPACE"
+    - delete:
+        expect:
+        - check:
+            ($error != null): false
+        ref:
+          apiVersion: fluxcd.controlplane.io/v1
+          kind: ResourceSetInputProvider
+          name: rsip-protected

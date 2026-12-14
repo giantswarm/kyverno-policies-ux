@@ -75,6 +75,37 @@ spec:
 EOF
 kubectl wait --for condition=established --timeout=30s crd/ocirepositories.source.toolkit.fluxcd.io
 
+# ResourceSet and ResourceSetInputProvider CRDs (Flux Operator), simplified like the OCIRepository
+# above. Installed before policies, as the prevent-deletion policy lists only served kinds.
+for kind in ResourceSet ResourceSetInputProvider; do
+  singular="$(echo "${kind}" | tr '[:upper:]' '[:lower:]')"
+  kubectl apply -f - <<EOF
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: ${singular}s.fluxcd.controlplane.io
+spec:
+  group: fluxcd.controlplane.io
+  names:
+    kind: ${kind}
+    listKind: ${kind}List
+    plural: ${singular}s
+    singular: ${singular}
+  scope: Namespaced
+  versions:
+  - name: v1
+    served: true
+    storage: true
+    schema:
+      openAPIV3Schema:
+        type: object
+        x-kubernetes-preserve-unknown-fields: true
+    subresources:
+      status: {}
+EOF
+  kubectl wait --for condition=established --timeout=30s "crd/${singular}s.fluxcd.controlplane.io"
+done
+
 # Create giantswarm namespace and source ConfigMap so they exist before the policy is installed.
 # The sync-cluster-app-configmap-to-org-namespaces policy uses clone+sync which requires the
 # source to be present at policy-apply time for Kyverno to set up its internal watch correctly.
