@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### Added
 
+- Add `ResourceSet` and `ResourceSetInputProvider` to the `block-resource-deletion-if-has-prevent-deletion-label` policy, so the Flux Operator objects that render a cluster's `OCIRepository` keep the same deletion protection.
 - Restart the workload cluster `dex` Deployment when the trust bundle (`svid_bundle.pem`) in the `tunnelport-spiffe-bundle` Secret changes. Routine SVID renewals in the same Secret do not trigger a restart.
 
 ## [0.16.1] - 2026-12-01
